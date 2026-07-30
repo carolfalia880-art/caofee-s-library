@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>☕ Coffee Library · Perpustakaan Pribadi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #f7f0e8;
+      padding: 2rem 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    /* Container utama - vibe coffee shop */
+    .coffee-library {
+      max-width: 1300px;
+      width: 100%;
+      background: #fff9f2;
+      border-radius: 40px 40px 30px 30px;
+      padding: 2.5rem 2.2rem 2.8rem;
+      box-shadow: 0 20px 60px rgba(100, 70, 40, 0.15), 0 8px 20px rgba(0,0,0,0.05);
+      border: 1px solid #f0e4d8;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Background pattern subtle */
+    .coffee-library::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(210, 180, 150, 0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .coffee-library::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(180, 140, 110, 0.06) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* ===== HEADER ===== */
+    .coffee-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 2px dashed #e8d5c4;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .coffee-icon {
+      font-size: 2.8rem;
+      color: #a67c5a;
+      animation: steam 3s infinite alternate ease-in-out;
+    }
+
+    @keyframes steam {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-6px) rotate(5deg); opacity: 0.8; }
+    }
+
+    .header-left h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #4a3426;
+      letter-spacing: 1px;
+    }
+
+    .header-left h1 span {
+      color: #a67c5a;
+      font-style: italic;
+    }
+
+    .header-sub {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #b89880;
+      font-size: 1rem;
+      margin-top: 2px;
+      letter-spacing: 2px;
+    }
+
+    .header-right {
+      text-align: right;
+      background: #f5ede4;
+      padding: 0.6rem 1.8rem;
+      border-radius: 50px;
+      border: 1px solid #e8d5c4;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.8);
+    }
+
+    .header-right .stats {
+      font-weight: 600;
+      color: #5a4030;
+      font-size: 1rem;
+    }
+
+    .header-right .stats i {
+      color: #a67c5a;
+      margin-right: 6px;
+    }
+
+    /* ===== QUOTE ===== */
+    .quote-section {
+      text-align: center;
+      padding: 0.8rem 0 1.8rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #8a705a;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .quote-section i {
+      color: #c4a088;
+      margin: 0 10px;
+    }
+
+    /* ===== TOOLBAR ===== */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 2rem;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+    }
+
+    .search-wrapper {
+      flex: 2;
+      min-width: 240px;
+      display: flex;
+      align-items: center;
+      background: #faf3ec;
+      border-radius: 60px;
+      padding: 0.1rem 0.1rem 0.1rem 1.8rem;
+      box-shadow: inset 0 2px 6px rgba(100, 70, 40, 0.08), 0 4px 0 #dcc8b8;
+      border: 1px solid #ecdccc;
+    }
+
+    .search-wrapper i {
+      color: #a67c5a;
+      font-size: 1.1rem;
+    }
+
+    .search-wrapper input {
+      border: none;
+      padding: 0.8rem 0.8rem;
+      font-size: 0.95rem;
+      width: 100%;
+      background: transparent;
+      outline: none;
+      font-weight: 400;
+      color: #3d2b21;
+    }
+
+    .search-wrapper input::placeholder {
+      color: #c4b0a0;
+      font-style: italic;
+    }
+
+    .search-wrapper button {
+      background: #e8d5c4;
+      border: none;
+      padding: 0.7rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      color: #4a3426;
+      cursor: pointer;
+      transition: 0.2s;
+      border: 1px solid #f5ede4;
+      box-shadow: 0 4px 0 #b89880;
+      font-size: 0.9rem;
+    }
+
+    .search-wrapper button:hover {
+      background: #f0dfd0;
+      transform: scale(0.96);
+    }
+
+    .btn-add {
+      background: #e8d5c4;
+      border: none;
+      padding: 0.75rem 2.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #4a3426;
+      box-shadow: 0 5px 0 #b89880;
+      border: 1px solid #f5ede4;
+      cursor: pointer;
+      transition: 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-add i {
+      color: #8a6f58;
+    }
+
+    .btn-add:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #b89880;
+    }
+
+    /* ===== RAK BUKU ===== */
+    .shelf {
+      background: #f5ede4;
+      border-radius: 20px 20px 12px 12px;
+      padding: 1.8rem 1.2rem 1.2rem;
+      box-shadow: inset 0 -6px 0 #dcc8b8, 0 8px 24px rgba(100,70,40,0.1);
+      border: 1px solid #ecdccc;
+      position: relative;
+      z-index: 1;
+    }
+
+    .shelf-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+      padding: 0 0.3rem;
+    }
+
+    .shelf-label h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #5a4030;
+      letter-spacing: 1px;
+    }
+
+    .shelf-label h2 i {
+      color: #a67c5a;
+      margin-right: 8px;
+    }
+
+    .shelf-label span {
+      background: #e8d5c4;
+      padding: 0.2rem 1.2rem;
+      border-radius: 30px;
+      color: #4a3426;
+      font-weight: 600;
+      font-size: 0.8rem;
+      border: 1px solid #f5ede4;
+    }
+
+    /* ===== BOOK GRID ===== */
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 1.2rem 0.8rem;
+    }
+
+    /* ===== BOOK CARD ===== */
+    .book-card {
+      background: #fffaf5;
+      border-radius: 6px 6px 12px 12px;
+      padding: 0.8rem 0.7rem 1rem;
+      box-shadow: 0 5px 0 #dcc8b8, 0 6px 16px rgba(100,70,40,0.08);
+      border: 1px solid #f0e4d8;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .book-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 10px 0 #dcc8b8, 0 12px 28px rgba(100,70,40,0.15);
+    }
+
+    /* Efek buku miring-miring */
+    .book-card:nth-child(3n+1) { transform: rotate(-0.8deg); }
+    .book-card:nth-child(3n+2) { transform: rotate(0.5deg); }
+    .book-card:nth-child(5n+3) { transform: rotate(1deg); }
+    .book-card:nth-child(7n+4) { transform: rotate(-0.5deg); }
+    .book-card:hover { transform: translateY(-8px) scale(1.02) rotate(0deg) !important; }
+
+    /* Cover buku */
+    .book-cover {
+      width: 100%;
+      aspect-ratio: 2/3;
+      object-fit: cover;
+      border-radius: 4px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      border: 2px solid #f5ede4;
+      background: #f0e4d8;
+    }
+
+    .book-cover-placeholder {
+      width: 100%;
+      aspect-ratio: 2/3;
+      background: linear-gradient(145deg, #f0e4d8, #e8d5c4);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: #b89880;
+      border: 2px solid #f5ede4;
+    }
+
+    .book-info {
+      margin-top: 0.5rem;
+      width: 100%;
+    }
+
+    .book-info h3 {
+      font-size: 0.82rem;
+      color: #3d2b21;
+      font-weight: 700;
+      line-height: 1.2;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2rem;
+    }
+
+    .book-info .author {
+      font-size: 0.65rem;
+      color: #8a705a;
+      font-weight: 600;
+      background: #f5ede4;
+      display: inline-block;
+      padding: 0.05rem 0.8rem;
+      border-radius: 20px;
+      margin: 0.15rem 0 0.05rem;
+    }
+
+    .book-info .identitas {
+      font-size: 0.55rem;
+      background: #f5ede4;
+      padding: 0.05rem 0.6rem;
+      border-radius: 20px;
+      color: #8a705a;
+      border: 1px dashed #dcc8b8;
+      margin-top: 2px;
+      display: inline-block;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Actions */
+    .book-actions {
+      margin-top: 0.5rem;
+      display: flex;
+      gap: 5px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .book-actions button {
+      background: #e8d5c4;
+      border: none;
+      border-radius: 30px;
+      padding: 0.15rem 0.8rem;
+      font-weight: 600;
+      color: #4a3426;
+      box-shadow: 0 3px 0 #b89880;
+      border: 1px solid #f5ede4;
+      cursor: pointer;
+      transition: 0.08s linear;
+      font-size: 0.6rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .book-actions button:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #b89880;
+    }
+
+    .book-actions .btn-delete {
+      background: #e8d0c4;
+      box-shadow: 0 3px 0 #c4a898;
+    }
+
+    /* Empty state */
+    .empty-message {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: #8a705a;
+      font-size: 1.2rem;
+      font-weight: 400;
+      background: rgba(255,255,255,0.4);
+      border-radius: 20px;
+      border: 2px dashed #dcc8b8;
+      font-style: italic;
+    }
+
+    .empty-message i {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 10px;
+      color: #b89880;
+    }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(60, 40, 30, 0.5);
+      backdrop-filter: blur(6px);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .modal-card {
+      background: #fffaf5;
+      max-width: 460px;
+      width: 90%;
+      border-radius: 30px;
+      padding: 2.2rem 2rem 2.5rem;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+      border: 1px solid #f0e4d8;
+    }
+
+    .modal-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #4a3426;
+      margin-bottom: 1.8rem;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .modal-card h2 i {
+      color: #a67c5a;
+    }
+
+    .modal-card input, .modal-card textarea {
+      width: 100%;
+      padding: 0.8rem 1.4rem;
+      margin-bottom: 1.2rem;
+      border: 2px solid #e8d5c4;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      background: #faf3ec;
+      outline: none;
+      transition: 0.1s;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .modal-card input:focus, .modal-card textarea:focus {
+      border-color: #b89880;
+      box-shadow: 0 0 0 4px #f0e4d8;
+    }
+
+    .modal-card textarea {
+      border-radius: 20px;
+      resize: vertical;
+      min-height: 50px;
+    }
+
+    .modal-card label {
+      font-weight: 600;
+      color: #5a4030;
+      display: block;
+      margin: 0.2rem 0 0.4rem 0.8rem;
+      font-size: 0.9rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 14px;
+      margin-top: 1.2rem;
+      justify-content: flex-end;
+    }
+
+    .modal-actions button {
+      padding: 0.6rem 2rem;
+      border: none;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.1s;
+      border: 1px solid #f5ede4;
+    }
+
+    .modal-actions .btn-save {
+      background: #e8d5c4;
+      box-shadow: 0 5px 0 #b89880;
+      color: #4a3426;
+    }
+
+    .modal-actions .btn-cancel {
+      background: #f0e4d8;
+      box-shadow: 0 5px 0 #dcc8b8;
+      color: #5a4030;
+    }
+
+    .modal-actions button:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #b89880;
+    }
+
+    /* ===== FOOTER ===== */
+    .coffee-footer {
+      margin-top: 2.5rem;
+      text-align: center;
+      color: #b89880;
+      font-weight: 400;
+      letter-spacing: 1px;
+      padding-top: 1.5rem;
+      border-top: 2px dashed #e8d5c4;
+      font-style: italic;
+      font-size: 0.9rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .coffee-footer i {
+      margin: 0 8px;
+      color: #a67c5a;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .coffee-library { padding: 1.5rem 1rem; }
+      .header-left h1 { font-size: 2rem; }
+      .header-right { padding: 0.4rem 1.2rem; }
+      .header-right .stats { font-size: 0.85rem; }
+      .book-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+      .quote-section { font-size: 1rem; }
+      .toolbar { flex-direction: column; align-items: stretch; }
+    }
+
+    @media (max-width: 480px) {
+      .book-grid { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 0.8rem 0.5rem; }
+      .book-info h3 { font-size: 0.7rem; min-height: 1.6rem; }
+      .book-actions button { font-size: 0.5rem; padding: 0.1rem 0.5rem; }
+      .header-left h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="coffee-library">
+  <!-- HEADER -->
+  <header class="coffee-header">
+    <div class="header-left">
+      <i class="fas fa-mug-hot coffee-icon"></i>
+      <div>
+        <h1>Coffee <span>Library</span></h1>
+        <div class="header-sub">☕ · a cozy collection</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="stats">
+        <i class="fas fa-book"></i> <span id="bookCount">0</span> books
+      </div>
+    </div>
+  </header>
+
+  <!-- QUOTE -->
+  <div class="quote-section">
+    <i class="fas fa-feather-alt"></i>
+    it's a new day! think of all that can happen!
+    <i class="fas fa-feather-alt"></i>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <div class="search-wrapper">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="find a book...">
+      <button id="searchBtn"><i class="fas fa-arrow-right"></i> Find</button>
+    </div>
+    <button class="btn-add" id="openModalBtn">
+      <i class="fas fa-plus-circle"></i> Add Book
+    </button>
+  </div>
+
+  <!-- SHELF -->
+  <div class="shelf">
+    <div class="shelf-label">
+      <h2><i class="fas fa-books"></i> bookshelf</h2>
+      <span id="shelfCount">0 titles</span>
+    </div>
+    <div class="book-grid" id="bookGrid">
+      <!-- JS render -->
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="coffee-footer">
+    <i class="fas fa-mug-hot"></i> every book is a warm cup of story <i class="fas fa-mug-hot"></i>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-card">
+    <h2><i class="fas fa-pen-fancy"></i> Add a Book</h2>
+    <label>📖 Title</label>
+    <input type="text" id="inputTitle" placeholder="book title...">
+
+    <label>✍️ Author</label>
+    <input type="text" id="inputAuthor" placeholder="author name...">
+
+    <label>🏷️ Identity (optional)</label>
+    <input type="text" id="inputIdentitas" placeholder="e.g. edition, year...">
+
+    <label>🖼️ Image URL (cover)</label>
+    <input type="text" id="inputImage" placeholder="https://... or leave empty">
+
+    <div class="modal-actions">
+      <button class="btn-cancel" id="cancelModalBtn">Cancel</button>
+      <button class="btn-save" id="saveBookBtn"><i class="fas fa-save"></i> Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // Data buku — vibe cozy dengan banyak koleksi
+    let books = [
+      {
+        id: '1',
+        title: 'it\'s a new day!',
+        author: 'lily ann',
+        identitas: 'morning edition',
+        image: 'https://images.unsplash.com/photo-1544716278-e513176f20b5?w=300&h=450&fit=crop&crop=center'
+      },
+      {
+        id: '2',
+        title: 'think of all that can happen',
+        author: 'lily ann',
+        identitas: 'special',
+        image: 'https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=300&h=450&fit=crop&crop=center'
+      },
+      {
+        id: '3',
+        title: 'coffee & dreams',
+        author: 'elara moon',
+        identitas: '2024',
+        image: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=300&h=450&fit=crop&crop=center'
+      },
+      {
+        id: '4',
+        title: 'whispers of the morning',
+        author: 'aurora dawn',
+        identitas: 'first print',
+        image: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?w=300&h=450&fit=crop&crop=center'
+      },
+      {
+        id: '5',
+        title: 'a cup of stories',
+        author: 'mira celeste',
+        identitas: 'signed copy',
+        image: 'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=300&h=450&fit=crop&crop=center'
+      },
+      {
+        id: '6',
+        title: 'the cozy corner',
+        author: 'lily ann',
+        identitas: 'limited',
+        image: 'https://images.unsplash.com/photo-1544716278-e513176f20b5?w=300&h=450&fit=crop&crop=center'
+      },
+      {
+        id: '7',
+        title: 'pages of warmth',
+        author: 'noah starling',
+        identitas: '2nd edition',
+        image: 'https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=300&h=450&fit=crop&crop=center'
+      },
+      {
+        id: '8',
+        title: 'golden hour reads',
+        author: 'zara sunlight',
+        identitas: '2023',
+        image: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=300&h=450&fit=crop&crop=center'
+      },
+      {
+        id: '9',
+        title: 'starlight & cinnamon',
+        author: 'nova aster',
+        identitas: 'special edition',
+        image: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?w=300&h=450&fit=crop&crop=center'
+      },
+      {
+        id: '10',
+        title: 'the reading nook',
+        author: 'lily ann',
+        identitas: 'first edition',
+        image: 'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=300&h=450&fit=crop&crop=center'
+      },
+      {
+        id: '11',
+        title: 'moonlit pages',
+        author: 'orion dusk',
+        identitas: '2024',
+        image: 'https://images.unsplash.com/photo-1544716278-e513176f20b5?w=300&h=450&fit=crop&crop=center'
+      },
+      {
+        id: '12',
+        title: 'a new beginning',
+        author: 'lily ann',
+        identitas: 'morning collection',
+        image: 'https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=300&h=450&fit=crop&crop=center'
+      }
+    ];
+
+    const bookGrid = document.getElementById('bookGrid');
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const openModalBtn = document.getElementById('openModalBtn');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const cancelModalBtn = document.getElementById('cancelModalBtn');
+    const saveBookBtn = document.getElementById('saveBookBtn');
+    const inputTitle = document.getElementById('inputTitle');
+    const inputAuthor = document.getElementById('inputAuthor');
+    const inputIdentitas = document.getElementById('inputIdentitas');
+    const inputImage = document.getElementById('inputImage');
+    const bookCount = document.getElementById('bookCount');
+    const shelfCount = document.getElementById('shelfCount');
+
+    function renderBooks(bookArray = books) {
+      if (bookArray.length === 0) {
+        bookGrid.innerHTML = `
+          <div class="empty-message">
+            <i class="fas fa-mug-hot"></i>
+            the shelf is empty... add a book!
+          </div>
+        `;
+        bookCount.textContent = '0';
+        shelfCount.textContent = '0 titles';
+        return;
+      }
+
+      let html = '';
+      bookArray.forEach(book => {
+        const coverHtml = book.image 
+          ? `<img class="book-cover" src="${book.image}" alt="cover ${book.title}" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\\'book-cover-placeholder\\'><i class=\\'fas fa-book\\'></i></div>';">`
+          : `<div class="book-cover-placeholder"><i class="fas fa-book"></i></div>`;
+
+        html += `
+          <div class="book-card" data-id="${book.id}">
+            ${coverHtml}
+            <div class="book-info">
+              <h3>${book.title}</h3>
+              <div class="author">${book.author}</div>
+              ${book.identitas ? `<div class="identitas">${book.identitas}</div>` : ''}
+            </div>
+            <div class="book-actions">
+              <button class="btn-delete" data-id="${book.id}"><i class="fas fa-trash-alt"></i></button>
+            </div>
+          </div>
+        `;
+      });
+
+      bookGrid.innerHTML = html;
+      bookCount.textContent = bookArray.length;
+      shelfCount.textContent = `${bookArray.length} titles`;
+
+      document.querySelectorAll('.btn-delete').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const id = this.dataset.id;
+          if (confirm('Remove this book from the shelf?')) {
+            books = books.filter(b => b.id !== id);
+            renderBooks(books);
+            const currentSearch = searchInput.value.trim().toLowerCase();
+            if (currentSearch !== '') {
+              const filtered = books.filter(b => 
+                b.title.toLowerCase().includes(currentSearch) || 
+                b.author.toLowerCase().includes(currentSearch)
+              );
+              renderBooks(filtered);
+            }
+          }
+        });
+      });
+    }
+
+    function performSearch() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      if (keyword === '') {
+        renderBooks(books);
+        return;
+      }
+      const filtered = books.filter(b => 
+        b.title.toLowerCase().includes(keyword) || 
+        b.author.toLowerCase().includes(keyword)
+      );
+      renderBooks(filtered);
+    }
+
+    function resetModal() {
+      inputTitle.value = '';
+      inputAuthor.value = '';
+      inputIdentitas.value = '';
+      inputImage.value = '';
+    }
+
+    function openModal() {
+      resetModal();
+      modalOverlay.style.display = 'flex';
+    }
+
+    function closeModal() {
+      modalOverlay.style.display = 'none';
+      resetModal();
+    }
+
+    function saveNewBook() {
+      const title = inputTitle.value.trim();
+      const author = inputAuthor.value.trim();
+      const identitas = inputIdentitas.value.trim();
+      const image = inputImage.value.trim();
+
+      if (!title || !author) {
+        alert('Title and author are required! ✍️');
+        return;
+      }
+
+      const newBook = {
+        id: Date.now().toString(),
+        title: title,
+        author: author,
+        identitas: identitas || '',
+        image: image || ''
+      };
+
+      books.push(newBook);
+      renderBooks(books);
+      closeModal();
+      searchInput.value = '';
+      renderBooks(books);
+    }
+
+    searchBtn.addEventListener('click', performSearch);
+    searchInput.addEventListener('keyup', function(e) {
+      if (e.key === 'Enter') performSearch();
+    });
+
+    openModalBtn.addEventListener('click', openModal);
+    cancelModalBtn.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', function(e) {
+      if (e.target === modalOverlay) closeModal();
+    });
+
+    saveBookBtn.addEventListener('click', saveNewBook);
+
+    renderBooks(books);
+  })();
+</script>
+</body>
+</html>
